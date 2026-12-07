@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Muokattava ansioluettelopohja">
+  <title>Ansioluettelo</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #1d2939;
+      --muted: #667085;
+      --accent: #176b67;
+      --accent-light: #e8f3f1;
+      --line: #e4e7ec;
+      --paper: #fff;
+      --background: #f2f5f4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 40px 20px;
+      background: var(--background);
+      color: var(--ink);
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .resume {
+      display: grid;
+      grid-template-columns: 280px minmax(0, 1fr);
+      max-width: 1000px;
+      margin: 0 auto;
+      overflow: hidden;
+      background: var(--paper);
+      box-shadow: 0 16px 48px rgb(16 24 40 / 10%);
+    }
+
+    aside {
+      padding: 42px 30px;
+      background: var(--accent-light);
+    }
+
+    main {
+      padding: 48px 46px;
+    }
+
+    .portrait {
+      display: grid;
+      width: 112px;
+      height: 112px;
+      margin: 0 auto 28px;
+      place-items: center;
+      border: 2px solid rgb(23 107 103 / 25%);
+      border-radius: 50%;
+      background: #fff;
+      color: var(--accent);
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    h1, h2, h3, p {
+      margin-top: 0;
+    }
+
+    h1 {
+      margin-bottom: 4px;
+      font-size: clamp(30px, 5vw, 42px);
+      line-height: 1.15;
+      letter-spacing: -1.2px;
+    }
+
+    .role {
+      margin-bottom: 26px;
+      color: var(--accent);
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    h2 {
+      margin: 32px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+      color: var(--accent);
+      font-size: 16px;
+      letter-spacing: 1.1px;
+      text-transform: uppercase;
+    }
+
+    aside h2 {
+      margin-top: 26px;
+      border-color: rgb(23 107 103 / 20%);
+    }
+
+    h3 {
+      margin-bottom: 2px;
+      font-size: 17px;
+      line-height: 1.4;
+    }
+
+    .contact-list,
+    .plain-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .contact-list li,
+    .plain-list li {
+      margin-bottom: 8px;
+      overflow-wrap: anywhere;
+    }
+
+    .muted,
+    .date {
+      color: var(--muted);
+    }
+
+    .date {
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .entry {
+      margin-bottom: 22px;
+    }
+
+    .entry:last-child {
+      margin-bottom: 0;
+    }
+
+    .experience-list .entry,
+    .education-list .entry,
+    .projects-list .entry {
+      padding: 15px 18px;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      background: #fcfdfd;
+    }
+
+    .experience-list .date,
+    .education-list .date {
+      margin: 5px 0 9px;
+    }
+
+    .duties {
+      margin: 0;
+      padding-left: 19px;
+      color: #475467;
+    }
+
+    .duties li::marker {
+      color: var(--accent);
+    }
+
+    .duties li + li {
+      margin-top: 3px;
+    }
+
+    .entry p,
+    .summary {
+      margin-bottom: 0;
+    }
+
+    .summary {
+      max-width: 650px;
+      color: #475467;
+    }
+
+    @media (max-width: 700px) {
+      body {
+        padding: 0;
+        background: var(--paper);
+      }
+
+      .resume {
+        display: block;
+        box-shadow: none;
+      }
+
+      aside,
+      main {
+        padding: 32px 24px;
+      }
+
+      .portrait {
+        margin-left: 0;
+      }
+    }
+
+    @media print {
+      @page {
+        margin: 12mm;
+      }
+
+      body {
+        padding: 0;
+        background: #fff;
+        font-size: 10pt;
+      }
+
+      .resume {
+        max-width: none;
+        box-shadow: none;
+      }
+
+      aside,
+      main {
+        padding: 24px;
+      }
+
+      h2, h3 {
+        break-after: avoid;
+      }
+
+      .entry {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="resume">
+    <aside aria-label="Yhteystiedot ja osaaminen">
+      <div class="portrait" aria-label="Kuva tai nimikirjaimet">JV</div>
+
+      <section>
+        <h2>Yhteystiedot</h2>
+        <ul class="contact-list">
+          <li>Kuopio</li>
+          <li>0442475312</li>
+          <li>jerevepsalainen.fi@gmail.com</li>
+          <li>github.com/JereVepsalainen</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Osaaminen</h2>
+        <ul class="plain-list">
+          <li>HTML</li>
+          <li>CSS</li>
+          <li>JavaScript</li>
+          <li>Tailwind CSS</li>
+          <li>PHP</li>
+          <li>SQL</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Kielet</h2>
+        <ul class="plain-list">
+          <li>Suomi - Äidinkieli</li>
+          <li>Englanti - Hyvä</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>Lisätiedot</h2>
+        <h3>Ajokortit</h3>
+        <ul class="plain-list">
+          <li>B-ajokortti</li>
+        </ul>
+        <h3>Mielenkiinnon kohteet ja harrastukset</h3>
+        <ul class="plain-list">
+          <li>Videopelien tekeminen</li>
+          <li>Musiikin kuuntelu</li>
+        </ul>
+      </section>
+    </aside>
+
+    <main>
+      <header>
+        <h1>Jere Vepsäläinen</h1>
+        <p class="role">Web-kehittäjä</p>
+        <p class="summary">Motivoituneena web-kehittäjänä etsin uusia haasteita ja mahdollisuuksia kehittää osaamistani. Olen kiinnostunut web-kehityksestä ja haluan kehittää taitojani edelleen.</p>
+      </header>
+
+      <section class="experience-list">
+        <h2>Työkokemus</h2>
+        <article class="entry">
+          <h3>TET-jakso · ViaDia</h3>
+          <p class="date">2017 · Varkaus</p>
+          <ul class="duties">
+            <li>Tuotteiden hinnoittelu</li>
+            <li>Tavaroiden hyllyttäminen</li>
+          </ul>
+        </article>
+        <article class="entry">
+          <h3>TET-jakso · Prisma</h3>
+          <p class="date">2018 · Varkaus</p>
+          <ul class="duties">
+            <li>Asiakkaiden auttaminen</li>
+            <li>Tavaroiden hyllyttäminen</li>
+          </ul>
+        </article>
+        <article class="entry">
+          <h3>TET-jakso · ABC</h3>
+          <p class="date">2019 · Varkaus</p>
+          <ul class="duties">
+            <li>Asiakkaiden auttaminen</li>
+            <li>Tavaroiden hyllyttäminen</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="education-list">
+        <h2>Koulutus</h2>
+        <article class="entry">
+          <h3>Ohjelmistokehittäjä, tieto- ja viestintätekniikan perustutkinto</h3>
+          <p class="date">Savon ammattiopisto · 2025–</p>
+        </article>
+        <article class="entry">
+          <h3>Peruskoulun päättötodistus</h3>
+          <p class="date">Waltterin koulu · 2020</p>
+        </article>
+      </section>
+
+      <section class="projects-list">
+        <h2>Projektit ja saavutukset</h2>
+        <article class="entry">
+          <h3>Luokkavarausjärjestelmä</h3>
+          <p>Työskentelin projektissa tietokannan, ulkoasun ja testauksen parissa.</p>
+        </article>
+        <article class="entry">
+          <h3>Automyynti</h3>
+          <p>Työskentelin projektin backendin, ulkoasun ja testauksen parissa. Toimin projektipäällikkönä.</p>
+        </article>
+      </section>
+
+      
+    </main>
+  </div>
+</body>
+</html>
